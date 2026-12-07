@@ -5,6 +5,7 @@
     </Project>
   </Folder>
   <Folder Name="/templates/">
+    <Project Path="templates/AssistantAutomationExtension/AssistantAutomationExtension.csproj" />
     <Project Path="templates/AutoCADAutomationExtension/AutoCADAutomationExtension.csproj">
       <BuildType Solution="Debug|*" Project="Debug 2019" />
       <BuildType Solution="Release|*" Project="Release 2019" />
@@ -15,10 +16,15 @@
     </Project>
     <Project Path="templates/RevitAppExtension/RevitAppExtension.csproj">
       <BuildType Solution="Debug|*" Project="Design" />
+      <BuildType Solution="Release|*" Project="Release 2019" />
     </Project>
     <Project Path="templates/RevitAutomationExtension/RevitAutomationExtension.csproj">
       <BuildType Solution="Debug|*" Project="Debug 2019" />
       <BuildType Solution="Release|*" Project="Release 2019" />
+    </Project>
+    <Project Path="templates/TeklaAppExtension/TeklaAppExtension.csproj">
+      <BuildType Solution="Debug|*" Project="Design" />
+      <BuildType Solution="Release|*" Project="Release 2020" />
     </Project>
     <Project Path="templates/TeklaAutomationExtension/TeklaAutomationExtension.csproj">
       <BuildType Solution="Release|*" Project="Release 2020" />
