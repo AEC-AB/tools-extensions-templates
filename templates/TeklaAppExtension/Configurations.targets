@@ -139,34 +139,6 @@
         </PackageReference>
       </ItemGroup>
     </When>
-    <When Condition="$(Configuration.Contains('2026')) or $([System.String]::Equals('$(MainTeklaVersion)', '2026'))">
-      <PropertyGroup>
-        <TargetFramework>net48</TargetFramework>
-        <MainTeklaVersion>2026</MainTeklaVersion>
-        <TeklaApiVersion>2026.0.0</TeklaApiVersion>
-        <DefineConstants>T2026;T2020_OR_GREATER;T2021_OR_GREATER;T2022_OR_GREATER;T2023_OR_GREATER;T2024_OR_GREATER;T2025_OR_GREATER;T2026_OR_GREATER;T2026_OR_LESS;T2027_OR_LESS</DefineConstants>
-      </PropertyGroup>
-      <ItemGroup>
-        <PackageReference Include="Tekla.Application.Library" Version="$(TeklaApiVersion)">
-          <PrivateAssets>all</PrivateAssets>
-          <IncludeAssets>compile</IncludeAssets>
-        </PackageReference>
-      </ItemGroup>
-    </When>
-    <When Condition="$(Configuration.Contains('2027')) or $([System.String]::Equals('$(MainTeklaVersion)', '2027'))">
-      <PropertyGroup>
-        <TargetFramework>net48</TargetFramework>
-        <MainTeklaVersion>2027</MainTeklaVersion>
-        <TeklaApiVersion>2027.0.0</TeklaApiVersion>
-        <DefineConstants>T2027;T2020_OR_GREATER;T2021_OR_GREATER;T2022_OR_GREATER;T2023_OR_GREATER;T2024_OR_GREATER;T2025_OR_GREATER;T2026_OR_GREATER;T2027_OR_GREATER;T2027_OR_LESS</DefineConstants>
-      </PropertyGroup>
-      <ItemGroup>
-        <PackageReference Include="Tekla.Application.Library" Version="$(TeklaApiVersion)">
-          <PrivateAssets>all</PrivateAssets>
-          <IncludeAssets>compile</IncludeAssets>
-        </PackageReference>
-      </ItemGroup>
-    </When>
   </Choose>
 
   <Choose>
