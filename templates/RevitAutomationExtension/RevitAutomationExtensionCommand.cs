@@ -20,6 +20,8 @@ public class RevitAutomationExtensionCommand : IRevitExtension<RevitAutomationEx
         {
             cancellationToken.ThrowIfCancellationRequested();
             var element = document.GetElement(elementId);
+            if (element is null)
+                continue;
         }
 
         transaction.Commit();
