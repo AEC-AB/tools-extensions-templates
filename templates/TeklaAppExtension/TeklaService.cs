@@ -6,13 +6,13 @@ public class TeklaService : ITeklaService
 {
     public string GetModelName()
     {
-        var model = new Model();
+        var model = ConnectedModel();
         return model.GetInfo().ModelName;
     }
 
     public int DeleteSelectedObjects()
     {
-        var model = new Model();
+        var model = ConnectedModel();
         var selector = new Tekla.Structures.Model.UI.ModelObjectSelector();
         var selectedObjects = selector.GetSelectedObjects();
 
@@ -35,7 +35,7 @@ public class TeklaService : ITeklaService
 
     public int SetCommentOnSelectedObjects(string comment, CancellationToken cancellationToken)
     {
-        var model = new Model();
+        var model = ConnectedModel();
         var selector = new Tekla.Structures.Model.UI.ModelObjectSelector();
         var selectedObjects = selector.GetSelectedObjects();
 
@@ -56,6 +56,14 @@ public class TeklaService : ITeklaService
 
         model.CommitChanges();
         return objectCount;
+    }
+
+    private static Model ConnectedModel()
+    {
+        var model = new Model();
+        if (!model.GetConnectionStatus())
+            throw new InvalidOperationException("Tekla Structures is not running or no model is open.");
+        return model;
     }
 }
 
