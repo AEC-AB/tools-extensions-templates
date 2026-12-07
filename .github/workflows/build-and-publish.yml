@@ -82,6 +82,30 @@ jobs:
             Invoke-Dotnet pack frameworks/RevitAppFramework/RevitAppFramework.csproj --no-build --configuration "$revitConfiguration" --output artifacts/packages /p:PackageVersion=${{ steps.gitversion.outputs.semVer }} /p:Version=${{ steps.gitversion.outputs.semVer }}
           }
 
+          $localPackages = Join-Path $PWD "artifacts/packages"
+          Invoke-Dotnet new install (Join-Path $localPackages "CW.Assistant.Extensions.Templates.${{ steps.gitversion.outputs.semVer }}.nupkg")
+
+          $templateYears = [ordered]@{
+            "cwrvtae"  = @("2022", "2023", "2024", "2025", "2026", "2027")
+            "cwrvtapp" = @("2022", "2023", "2024", "2025", "2026", "2027")
+            "cwacadae" = @("2024", "2025", "2026", "2027")
+            "cwnwae"   = @("2024", "2025", "2026", "2027")
+            "cwtae"    = @("2023", "2024", "2025")
+            "cwtapp"   = @("2023", "2024", "2025")
+            "cwae"     = @("")
+          }
+
+          foreach ($template in $templateYears.Keys) {
+            $projectDirectory = Join-Path $env:RUNNER_TEMP "template-check/$template"
+            Invoke-Dotnet new $template --name Sample --output $projectDirectory
+            Invoke-Dotnet nuget add source $localPackages --name local-packages --configfile (Join-Path $projectDirectory "nuget.config")
+
+            foreach ($year in $templateYears[$template]) {
+              $configuration = "Release $year".Trim()
+              Invoke-Dotnet publish (Join-Path $projectDirectory "Sample.csproj") --configuration "$configuration" /p:RevitAppFrameworkPackageVersion=${{ steps.gitversion.outputs.semVer }}
+            }
+          }
+
           Invoke-Dotnet restore analyzers/RevitSeparationAnalyzer/RevitSeparationAnalyzer/RevitSeparationAnalyzer.csproj
           Get-ChildItem analyzers/RevitSeparationAnalyzer/RevitSeparationAnalyzer.Test -Filter *.csproj | ForEach-Object {
             Invoke-Dotnet restore $_.FullName

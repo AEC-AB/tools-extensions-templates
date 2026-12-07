@@ -169,6 +169,11 @@
   </PropertyGroup>
 
 
+  <PropertyGroup>
+    <Version Condition="'$(Version)' == ''">0.0.1</Version>
+    <PackageId>$(MSBuildProjectName)</PackageId>
+  </PropertyGroup>
+
   <Choose>
     <When Condition="$(Configuration.Contains('Design'))">
       <PropertyGroup>

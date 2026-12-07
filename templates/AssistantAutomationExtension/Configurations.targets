@@ -10,6 +10,11 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
+		<Version Condition="'$(Version)' == ''">0.0.1</Version>
+		<PackageId>$(MSBuildProjectName)</PackageId>
+	</PropertyGroup>
+
+	<PropertyGroup>
 		<AssemblyName>$(MSBuildProjectName).$(Version)</AssemblyName>
 	</PropertyGroup>
 
