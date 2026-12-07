@@ -13,7 +13,7 @@ This file gives reusable guidance to coding agents working in the generated Revi
 
 - Keep host API work out of windows and views.
 - Use `Result.*` helpers for user-facing outcomes.
-- Do not catch `Exception` or `OperationCanceledException`.
+- Catch `Exception` only at UI boundaries (event handlers, commands) where the error is shown to the user; do not catch it elsewhere, and do not swallow `OperationCanceledException`.
 - Keep comments short and rely on clear naming plus docs for deeper explanations.
 - Start implementation tasks with `.agents/skills/docs-routing/SKILL.md`. It resolves the offline extension docs bundled with the project's resolved dependency version.
 - Use the skills below when the task is focused on docs lookup, `*Args.cs` evolution, or platform-specific app behavior.
