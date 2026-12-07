@@ -22,4 +22,4 @@ For implementation details, use these docs:
 
 ## Documentation
 
-https://github.com/AEC-AB/tools-extensions-public/docs/README.md
+https://github.com/AEC-AB/tools-extensions-public/blob/main/docs/README.md

@@ -13,4 +13,4 @@ https://github.com/AEC-AB/tools-extensions-public/blob/main/docs/WRITING_EXTENSI
 
 ## Documentation
 
-https://github.com/AEC-AB/tools-extensions-public/docs/README.md
+https://github.com/AEC-AB/tools-extensions-public/blob/main/docs/README.md

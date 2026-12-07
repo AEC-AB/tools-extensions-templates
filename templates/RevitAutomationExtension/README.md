@@ -15,7 +15,7 @@ The RevitAutomationExtension is a framework for developing extensions that autom
 
 ## Documentation
 
-https://github.com/AEC-AB/tools-extensions-public/docs/README.md
+https://github.com/AEC-AB/tools-extensions-public/blob/main/docs/README.md
 
 ## Core Components
 
