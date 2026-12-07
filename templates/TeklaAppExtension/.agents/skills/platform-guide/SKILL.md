@@ -1,5 +1,7 @@
-## name: platform-guide
+---
+name: platform-guide
 description: Use this skill when editing startup flow, handlers/services, or Tekla-specific app behavior
+---
 
 
 # Platform guide

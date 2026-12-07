@@ -1,5 +1,7 @@
-## name: args-evolution
+---
+name: args-evolution
 description: Use this skill when editing `*Args.cs` in the AutoCAD Automation Extension template
+---
 
 
 # Args evolution

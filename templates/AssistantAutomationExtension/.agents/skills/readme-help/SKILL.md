@@ -1,5 +1,7 @@
-## name: readme-help
+---
+name: readme-help
 description: Use this skill when updating `README.md` for end users
+---
 
 
 # README help

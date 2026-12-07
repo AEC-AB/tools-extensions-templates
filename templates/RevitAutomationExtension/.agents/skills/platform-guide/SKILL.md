@@ -1,5 +1,7 @@
-## name: platform-guide
+---
+name: platform-guide
 description: Use this skill when editing `*Command.cs`, collector code, or Revit-specific runtime logic
+---
 
 
 # Platform guide

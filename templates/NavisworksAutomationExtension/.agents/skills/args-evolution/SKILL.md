@@ -1,5 +1,7 @@
-## name: args-evolution
+---
+name: args-evolution
 description: Use this skill when editing `*Args.cs` in the Navisworks Automation Extension template
+---
 
 
 # Args evolution
