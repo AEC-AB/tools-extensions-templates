@@ -24,6 +24,7 @@ internal class SetCommentOnSelectedElementsQueryHandler(RevitContext context) : 
             if (cancellationToken.IsCancellationRequested)
                 return new("Operation cancelled");
 
+            // Simulates a long-running operation; remove in real code.
             Thread.Sleep(1000);
         }
 
