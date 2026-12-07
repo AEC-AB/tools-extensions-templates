@@ -6,7 +6,7 @@
 		<Nullable>enable</Nullable>
 		<NoWarn>NU1701</NoWarn>
 		<UseWPF>true</UseWPF>
-		<RevitAppFrameworkPackageVersion Condition="'$(RevitAppFrameworkPackageVersion)' == ''">1.*</RevitAppFrameworkPackageVersion>
+		<RevitAppFrameworkPackageVersion Condition="'$(RevitAppFrameworkPackageVersion)' == ''">26.*</RevitAppFrameworkPackageVersion>
 		<Configurations>Debug;Design;Design 2024;Debug 2019;Debug 2020;Debug 2021;Debug 2022;Debug 2023;Debug 2024;Debug 2025;Debug 2026;Debug 2027;Release 2019;Release 2020;Release 2021;Release 2022;Release 2023;Release 2024;Release 2025;Release 2026;Release 2027</Configurations>
      	<MainRevitVersion Condition="'$(Configuration)' == 'Design'">2025</MainRevitVersion>
   </PropertyGroup>
@@ -80,7 +80,7 @@
 			<PropertyGroup>
 				<TargetFramework>net10.0-windows7.0</TargetFramework>
 				<MainRevitVersion>2027</MainRevitVersion>
-				<RevitVersion>2027.0.10</RevitVersion>
+				<RevitVersion>2027.2.0</RevitVersion>
 				<DefineConstants>R2027;R2019_OR_GREATER;R2020_OR_GREATER;R2021_OR_GREATER;R2022_OR_GREATER;R2023_OR_GREATER;R2024_OR_GREATER;R2025_OR_GREATER;R2026_OR_GREATER;R2027_OR_GREATER;R2027_OR_LESS</DefineConstants>
 			</PropertyGroup>
 		</When>
@@ -142,7 +142,7 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 
-		<PackageReference Include="RevitSeparationAnalyzer" Version="1.*">
+		<PackageReference Include="RevitSeparationAnalyzer" Version="26.*">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

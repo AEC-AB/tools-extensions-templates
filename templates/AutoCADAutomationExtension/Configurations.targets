@@ -38,7 +38,7 @@
       <PropertyGroup>
         <TargetFramework>net48</TargetFramework>
         <MainAutoCADVersion>2022</MainAutoCADVersion>
-        <AutoCADVersion>24.1.0</AutoCADVersion>
+        <AutoCADVersion>24.1.51000</AutoCADVersion>
         <DefineConstants>A2022;A2019_OR_GREATER;A2020_OR_GREATER;A2021_OR_GREATER;A2022_OR_GREATER;A2022_OR_LESS;A2023_OR_LESS;A2024_OR_LESS;A2025_OR_LESS;A2026_OR_LESS;A2027_OR_LESS</DefineConstants>
       </PropertyGroup>
     </When>
