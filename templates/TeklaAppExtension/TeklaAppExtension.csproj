@@ -2,7 +2,7 @@
 
   <PropertyGroup>
 	<Authors>AEC AB</Authors>
-	<MainTeklaVersion Condition="'$(Configuration)' == 'Debug'">2026</MainTeklaVersion>
+	<MainTeklaVersion Condition="'$(Configuration)' == 'Debug'">2025</MainTeklaVersion>
     <!-- 
 		Adjust MainTeklaVersion to get IntelliSense for the correct version do a 
 		dotnet restore to restore the correct nuget packages for the selected Tekla version.

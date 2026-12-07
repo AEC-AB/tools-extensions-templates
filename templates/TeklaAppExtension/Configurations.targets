@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <NoWarn>NU1701</NoWarn>
     <UseWPF>true</UseWPF>
-    <Configurations>Debug;Design;Debug 2020;Debug 2021;Debug 2022;Debug 2023;Debug 2024;Debug 2025;Debug 2026;Debug 2027;Release 2020;Release 2021;Release 2022;Release 2023;Release 2024;Release 2025;Release 2026;Release 2027</Configurations>
+    <Configurations>Debug;Design;Debug 2020;Debug 2021;Debug 2022;Debug 2023;Debug 2024;Debug 2025;Release 2020;Release 2021;Release 2022;Release 2023;Release 2024;Release 2025</Configurations>
     
   </PropertyGroup>
   
