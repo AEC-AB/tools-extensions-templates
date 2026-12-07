@@ -38,7 +38,7 @@ Record the raw property result. Resolve a relative value against the project dir
 - The raw CWAssistantExtensionDocsPath property result.
 - The exact CW.Assistant.Extensions.Docs/<version> entry found, or that the docs package entry is missing.
 - Every packageFolders root examined.
-- The resolved platform extension package (for example, CW.Assistant.Extensions.Revit.2026) and CW.Assistant.Extensions.Contracts versions.
+- The resolved platform extension package (for example, CW.Assistant.Extensions.Tekla.2025) and CW.Assistant.Extensions.Contracts versions.
 - This recovery guidance:
 
 ~~~powershell
