@@ -172,14 +172,14 @@
   <Choose>
     <When Condition="$(Configuration.Contains('Design'))">
       <PropertyGroup>
-        <AssemblyName>$(MSBuildProjectName)</AssemblyName>
+        <AssemblyName>$([MSBuild]::ValueOrDefault('$(_TargetAssemblyProjectName)', '$(MSBuildProjectName)'))</AssemblyName>
         <OutputPath>.\bin\Design\</OutputPath>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
       </PropertyGroup>
     </When>
     <Otherwise>
       <PropertyGroup>
-        <AssemblyName>$(MSBuildProjectName).$(MainTeklaVersion).$(Version)</AssemblyName>
+        <AssemblyName>$([MSBuild]::ValueOrDefault('$(_TargetAssemblyProjectName)', '$(MSBuildProjectName)')).$(MainTeklaVersion).$(Version)</AssemblyName>
       </PropertyGroup>
     </Otherwise>
   </Choose>

@@ -93,14 +93,14 @@
 	<Choose>
 		<When Condition="$(Configuration.Contains('Design'))">
 			<PropertyGroup>
-				<AssemblyName>$(MSBuildProjectName)</AssemblyName>
+				<AssemblyName>$([MSBuild]::ValueOrDefault('$(_TargetAssemblyProjectName)', '$(MSBuildProjectName)'))</AssemblyName>
 				<OutputPath>.\bin\Design\</OutputPath>
 				<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 			</PropertyGroup>
 		</When>
 		<Otherwise>
 			<PropertyGroup>
-				<AssemblyName>$(MSBuildProjectName).$(MainRevitVersion).$(Version)</AssemblyName>
+				<AssemblyName>$([MSBuild]::ValueOrDefault('$(_TargetAssemblyProjectName)', '$(MSBuildProjectName)')).$(MainRevitVersion).$(Version)</AssemblyName>
 			</PropertyGroup>
 		</Otherwise>
 	</Choose>
