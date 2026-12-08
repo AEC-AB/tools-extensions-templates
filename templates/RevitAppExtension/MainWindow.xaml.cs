@@ -1,18 +1,25 @@
 ﻿using RevitAppFramework.Resources;
 using System.Windows;
+using Revit.Themes;
+using RevitAppExtension.Resources;
 using Wpf.Ui.Controls;
 
 namespace RevitAppExtension;
 
 public partial class MainWindow : FluentWindow
 {
-    public MainWindow(IServiceProvider serviceProvider, IContentDialogService contentDialogService, ISnackbarService snackbarService)
+    public MainWindow(IServiceProvider serviceProvider, IContentDialogService contentDialogService, ISnackbarService snackbarService,
+        RevitPalette? palette = null)
     {
+        var resources = GlobalResourceManager.ResourceDictionary;
+        if (palette is not null && !SystemParameters.HighContrast)
+            RevitThemeResources.Apply(resources, palette);
+
         var viewBindings = new ResourceDictionary
         {
             Source = new Uri($"pack://application:,,,/{GetType().Assembly.GetName().Name};component/Resources/ViewBindings.xaml")
         };
-        GlobalResourceManager.ResourceDictionary.MergedDictionaries.Add(viewBindings);
+        resources.MergedDictionaries.Add(viewBindings);
 
         InitializeComponent();
         DataContext = this;
