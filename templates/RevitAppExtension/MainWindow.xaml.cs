@@ -1,5 +1,7 @@
 ﻿using RevitAppFramework.Resources;
 using System.Windows;
+using Revit.Themes;
+using RevitAppExtension.Resources;
 using Wpf.Ui.Controls;
 
 namespace RevitAppExtension;
@@ -25,6 +27,7 @@ public partial class MainWindow : FluentWindow
     /// <param name="serviceProvider">Service provider for dependency injection and view resolution</param>
     /// <param name="contentDialogService">Service for displaying modal dialogs</param>
     /// <param name="snackbarService">Service for displaying toast notifications</param>
+    /// <param name="palette">The Revit palette supplied when running inside Revit</param>
     /// <remarks>
     /// This constructor performs several important setup actions:
     /// 1. Loads view bindings from resources
@@ -33,14 +36,19 @@ public partial class MainWindow : FluentWindow
     /// 4. Sets up the content dialog host and snackbar presenter
     /// 5. Attaches a Loaded event handler to perform initial navigation
     /// </remarks>
-    public MainWindow(IServiceProvider serviceProvider, IContentDialogService contentDialogService, ISnackbarService snackbarService)
+    public MainWindow(IServiceProvider serviceProvider, IContentDialogService contentDialogService, ISnackbarService snackbarService,
+        RevitPalette? palette = null)
     {
+        var resources = GlobalResourceManager.ResourceDictionary;
+        if (palette is not null && !SystemParameters.HighContrast)
+            RevitThemeResources.Apply(resources, palette);
+
         // Load view bindings resource dictionary
         var viewBindings = new ResourceDictionary
         {
             Source = new Uri($"pack://application:,,,/{GetType().Assembly.GetName().Name};component/Resources/ViewBindings.xaml")
         };
-        GlobalResourceManager.ResourceDictionary.MergedDictionaries.Add(viewBindings);
+        resources.MergedDictionaries.Add(viewBindings);
 
         InitializeComponent();
         DataContext = this;

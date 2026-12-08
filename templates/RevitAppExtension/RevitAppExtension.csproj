@@ -47,6 +47,7 @@
 
   <ItemGroup>
 		<PackageReference Include="WPF-UI" Version="4.*" />
+    <PackageReference Include="Revit.Themes" Version="0.1.0" />
   </ItemGroup>
 
 </Project>
