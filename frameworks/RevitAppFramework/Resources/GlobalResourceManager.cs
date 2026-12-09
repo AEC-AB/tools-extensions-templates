@@ -7,6 +7,9 @@ public static class GlobalResourceManager
     private const string ThemeSourceKeyPrefix = "RevitAppFramework.Resources.ThemeSource.";
     private static readonly object _sourceCacheLock = new();
 
+    [global::System.ThreadStatic]
+    internal static global::RevitAppFramework.Resources.RevitThemePalette? WindowPalette;
+
     public static global::System.Windows.ResourceDictionary ResourceDictionary
     {
         get
@@ -26,9 +29,12 @@ public static class GlobalResourceManager
             };
 
             // Add theme resources
-            var appTheme = GetApplicationTheme();
+            var palette = global::System.Windows.SystemParameters.HighContrast ? null : WindowPalette;
+            var appTheme = palette?.Theme ?? GetApplicationTheme();
             AddThemeDictionary(resourceDictionary, appTheme);
             AddControlsDictionary(resourceDictionary);
+            if (palette is not null)
+                global::RevitAppFramework.Resources.RevitThemeResources.Apply(resourceDictionary, palette);
 
             _resources[threadName] = resourceDictionary;
 

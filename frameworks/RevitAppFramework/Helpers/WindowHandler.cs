@@ -7,6 +7,8 @@ public static class WindowHandler
         {
             try
             {
+                global::RevitAppFramework.Resources.GlobalResourceManager.WindowPalette =
+                    (global::RevitAppFramework.Resources.RevitThemePalette?)serviceProvider.GetService(typeof(global::RevitAppFramework.Resources.RevitThemePalette));
                 var window = global::Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<TWindow>(serviceProvider);
                 var dispatcher = window.Dispatcher;
 

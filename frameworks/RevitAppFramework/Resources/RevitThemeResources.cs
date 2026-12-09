@@ -1,22 +1,16 @@
-using Revit.Themes;
-using System.Windows;
-using Wpf.Ui.Appearance;
-using Wpf.Ui.Markup;
-using Color = System.Windows.Media.Color;
-using Colors = System.Windows.Media.Colors;
-using SolidColorBrush = System.Windows.Media.SolidColorBrush;
+using ResourceDictionary = global::System.Windows.ResourceDictionary;
+using Color = global::System.Windows.Media.Color;
+using Colors = global::System.Windows.Media.Colors;
+using SolidColorBrush = global::System.Windows.Media.SolidColorBrush;
+using ApplicationTheme = global::Wpf.Ui.Appearance.ApplicationTheme;
 
-namespace RevitAppExtension.Resources;
+namespace RevitAppFramework.Resources;
 
 internal static class RevitThemeResources
 {
-    public static void Apply(ResourceDictionary resources, RevitPalette palette)
+    public static void Apply(ResourceDictionary resources, RevitThemePalette palette)
     {
-        var dark = palette.Theme == RevitTheme.Dark;
-        resources.MergedDictionaries.Add(new ThemesDictionary
-        {
-            Theme = dark ? ApplicationTheme.Dark : ApplicationTheme.Light
-        });
+        var dark = palette.Theme == ApplicationTheme.Dark;
 
         var page = dark ? palette.ControlBackground : palette.Background;
         var card = dark ? palette.Background : palette.InputBackground;
