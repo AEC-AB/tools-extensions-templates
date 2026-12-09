@@ -12,6 +12,8 @@ public static class ServiceFactory
         var services = new global::Microsoft.Extensions.DependencyInjection.ServiceCollection();
         global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(services, _ => new global::RevitAppFramework.RevitContext(uiApplication));
         global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<global::RevitAppFramework.IExternalEventExecutor>(services, eventExecutor);
+        global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(
+            services, global::RevitAppFramework.Resources.RevitThemePalette.Capture());
 
         services.AddFrameworkServices();
 
