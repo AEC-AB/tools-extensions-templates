@@ -24,6 +24,7 @@ public class RevitAutomationExtensionCommand : IRevitExtension<RevitAutomationEx
                 continue;
         }
 
+        cancellationToken.ThrowIfCancellationRequested();
         transaction.Commit();
 
         var message = $"Operation completed successfully. Input text was: {args.TextInput}";
