@@ -11,12 +11,14 @@
 	<Authors>AEC AB</Authors>
 	<ProjectUrl>https://toolswiki.aec.se</ProjectUrl>
 	<Description>Framework for building extension apps for Assistant by AEC.</Description>
+	<!-- WPF-UI 4.2.1 and later register TextBlock properties on a shared WPF type. See lepoco/wpfui#1727. -->
+	<WpfUiVersion>[4.2.0]</WpfUiVersion>
   </PropertyGroup>
 
 	<Import Project=".\RevitAppFramework.props" />
 
 	<ItemGroup>
-		<PackageReference Include="WPF-UI" Version="4.*" />
+		<PackageReference Include="WPF-UI" Version="$(WpfUiVersion)" />
 		<PackageReference Include="CW.Assistant.Extensions.Revit.$(MainRevitVersion)" Version="26.*">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>compile</IncludeAssets>
@@ -34,7 +36,7 @@
 	<PropertyGroup>
 		<PackageId>CW.RevitAppFramework.$(MainRevitVersion)</PackageId>
 		<AssemblyName>RevitAppFramework.$(MainRevitVersion)</AssemblyName>
-		<NuspecProperties>PackageId=$(PackageId);PackageVersion=$(PackageVersion);TargetFramework=$(TargetFramework)</NuspecProperties>
+		<NuspecProperties>PackageId=$(PackageId);PackageVersion=$(PackageVersion);TargetFramework=$(TargetFramework);WpfUiVersion=$(WpfUiVersion)</NuspecProperties>
 		<NuspecFile>RevitAppFramework.nuspec</NuspecFile>
 	</PropertyGroup>
 
