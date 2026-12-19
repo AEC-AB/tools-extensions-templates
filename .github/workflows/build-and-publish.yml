@@ -18,6 +18,10 @@ permissions:
   contents: read
   id-token: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   BUILD_CONFIGURATION: Release
   NUGET_SOURCE: https://api.nuget.org/v3/index.json
@@ -132,6 +136,7 @@ jobs:
   publish_packages:
     name: Publish Packages
     needs: build_packages
+    if: github.event_name == 'push'
     runs-on: windows-2022
 
     steps:
