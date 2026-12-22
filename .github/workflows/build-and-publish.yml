@@ -16,7 +16,10 @@ on:
 
 permissions:
   contents: read
-  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   BUILD_CONFIGURATION: Release
@@ -132,7 +135,11 @@ jobs:
   publish_packages:
     name: Publish Packages
     needs: build_packages
+    if: github.event_name == 'push'
     runs-on: windows-2022
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Setup .NET
